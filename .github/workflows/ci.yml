@@ -30,7 +30,7 @@ jobs:
 
       - name: Scan vulnerable fixture (expect findings)
         run: |
-          bun mcp-scan.ts tests/fixtures/vulnerable-py --json > result.json
+          bun mcp-scan.ts tests/fixtures/vulnerable-py --json > result.json || true
           cat result.json
           TOTAL=$(bun -e "const r = require('./result.json'); console.log(r.summary.total)")
           echo "Findings: $TOTAL"
