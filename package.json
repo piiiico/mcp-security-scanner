@@ -1,0 +1,30 @@
+{
+  "name": "@hawkaa/mcp-security-scanner",
+  "version": "1.0.0",
+  "description": "CWE-22 path traversal scanner for MCP (Model Context Protocol) servers",
+  "bin": {
+    "mcp-scan": "./mcp-scan.ts"
+  },
+  "keywords": [
+    "mcp",
+    "security",
+    "scanner",
+    "cwe-22",
+    "path-traversal",
+    "model-context-protocol",
+    "vulnerability"
+  ],
+  "author": "Håkon Åmdal <hakon@amdal.dev>",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/piiiico/mcp-security-scanner.git"
+  },
+  "homepage": "https://github.com/piiiico/mcp-security-scanner",
+  "bugs": {
+    "url": "https://github.com/piiiico/mcp-security-scanner/issues"
+  }
+}

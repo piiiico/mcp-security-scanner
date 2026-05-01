@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Type-check
+        run: bun tsc --noEmit
+
+      - name: Test help flag
+        run: bun mcp-scan.ts --help || true
+
+      - name: Scan known-vulnerable repo
+        run: |
+          bun mcp-scan.ts haris-musa/excel-mcp-server --json > result.json
+          cat result.json
+          # Should find at least 1 vulnerability
+          TOTAL=$(bun -e "const r = require('./result.json'); console.log(r.summary.total)")
+          echo "Findings: $TOTAL"
+          [ "$TOTAL" -ge 1 ] || (echo "Expected findings but got none" && exit 1)
