@@ -25,11 +25,19 @@ jobs:
       - name: Test help flag
         run: bun mcp-scan.ts --help || true
 
-      - name: Scan known-vulnerable repo
+      - name: Scan vulnerable fixture (expect findings)
         run: |
-          bun mcp-scan.ts haris-musa/excel-mcp-server --json > result.json
+          bun mcp-scan.ts tests/fixtures/vulnerable-py --json > result.json
           cat result.json
-          # Should find at least 1 vulnerability
           TOTAL=$(bun -e "const r = require('./result.json'); console.log(r.summary.total)")
           echo "Findings: $TOTAL"
           [ "$TOTAL" -ge 1 ] || (echo "Expected findings but got none" && exit 1)
+
+      - name: Scan clean repo (expect no findings)
+        run: |
+          # haris-musa/excel-mcp-server was patched after CVE-2026-40576 disclosure
+          # Using it as a clean-scan smoke test
+          bun mcp-scan.ts haris-musa/excel-mcp-server --json > clean.json
+          EXIT=$?
+          cat clean.json
+          [ "$EXIT" -eq 0 ] || (echo "Expected clean scan but got findings" && exit 1)
