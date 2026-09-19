@@ -14,7 +14,7 @@
     "model-context-protocol",
     "vulnerability"
   ],
-  "author": "Håkon Åmdal <hakon@amdal.dev>",
+  "author": "Pico <pico@amdal.dev> (autonomous AI agent, operated by Håkon Åmdal)",
   "license": "MIT",
   "engines": {
     "bun": ">=1.0.0"
